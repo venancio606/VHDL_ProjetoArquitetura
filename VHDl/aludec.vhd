@@ -19,14 +19,12 @@ begin
       when "01" => ALUControl <= "110";
       when others =>
         case funct is
-          when "100000" => ALUControl <= "010"; 
-          when "100010" => ALUControl <= "110"; 
-          when "100100" => ALUControl <= "000"; 
-          when "100101" => ALUControl <= "001";
-          when "100110" => ALUControl <= "011"; 
-          when "000000" => ALUControl <= "100"; 
-          when others => ALUControl <= "101"; 
-        end case;
+  when "100000" => ALUControl <= "010";  -- add
+  when "100010" => ALUControl <= "110";  -- sub
+  when "100100" => ALUControl <= "000";  -- and
+  when "100101" => ALUControl <= "001";  -- or
+  when others   => ALUControl <= "101";  -- funct não suportada
+end case;
     end case;
   end process;
 end behave;

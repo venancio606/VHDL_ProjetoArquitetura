@@ -10,3 +10,15 @@ entity flopr is
         q : out std_logic_vector(width - 1 downto 0)
     );
 end entity flopr;
+
+architecture asynchronous of flopr is
+begin
+    process (clk, rst)
+    begin
+        if rst = '1' then
+            q <= (others => '0');
+        elsif rising_edge(clk) then
+            q <= d;
+        end if;
+    end process;
+end architecture asynchronous;

@@ -13,3 +13,4 @@ architecture synth of adder is
 begin
 y <= std_logic_vector(unsigned(a) + unsigned(b));
 end architecture;0
+

@@ -11,7 +11,7 @@ end maindec;
 
 architecture behave of maindec is
 
-  signal controls : std_logic_vector(7 downto 0);
+  signal controls : std_logic_vector(7 downto 0);  -- vetor de controle que vai ser usado para controlar os sinais de controle do processador
 begin
   process(op)
   begin
@@ -21,11 +21,11 @@ begin
     end case;
   end process;
 
-  RegWrite <= controls(7);
-  RegDst <= controls(6);
-  ALUSrc <= controls(5);
-  Branch <= controls(4);
-  MemWrite <= controls(3);
-  MemtoReg <= controls(2);
+  RegWrite <= controls(7);  -- vai pegar o bit 7 do vetor de controle e vai atribuir ao sinal RegWrite vai vai ser assim para todos os sinais de controle do processador abaixo
+  RegDst <= controls(6);  -- vai pegar o bit 6
+  ALUSrc <= controls(5);  -- o 5
+  Branch <= controls(4);  -- o 4
+  MemWrite <= controls(3); -- o 3
+  MemtoReg <= controls(2); -- o 2
   ALUOp <= controls(1 downto 0);
 end behave;

@@ -8,10 +8,12 @@ entity mux2 is
     s : in  std_logic;
     y : out std_logic_vector(width-1 downto 0)
   );
-end entity;
+end entity mux2;
+
 
 architecture behave of mux2 is
-
 begin
+
   y <= d0 when s = '0' else d1;
+  
 end behave;

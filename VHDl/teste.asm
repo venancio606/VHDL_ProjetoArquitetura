@@ -18,11 +18,7 @@ main:
         and $a1, $t1, $t0      # 13: 01282824  and com negativo
         or $a2, $t1, $t0       # 14: 01283025  or com negativo
         xor $a3, $t1, $t0      # 15: 01283826  xor com negativo
-        sll $v0, $t0, 2        # 16: 00081080  5 << 2 = 0x14
-        add $v1, $v0, $t0      # 17: 00481820  usa o resultado da instrucao anterior: 0x14 + 5
-        sll $gp, $t0, 0        # 18: 0008E000  deslocamento de 0 bits
-        sll $sp, $t2, 4        # 19: 000AE900  deslocar zero
-        sll $fp, $t3, 1        # 20: 000BF040  0x7FFFFFFF << 1 = 0xFFFFFFFE
-        sll $ra, $t0, 31       # 21: 0008FFC0  5 << 31 = 0x80000000 (bit 0 vai para o bit 31)
-        sub $t4, $t4, $t0      # 22: 01886022  0x80000000 - 5: OVERFLOW (t4 nao pode mudar)
-        add $t3, $t3, $t0      # 23: 01685820  0x7FFFFFFF + 5: OVERFLOW (t3 nao pode mudar)
+        add $v0, $t0, $t0      # 16: 01081020  5 + 5 = 10
+        add $v1, $v0, $t0      # 17: 00481820  usa o resultado da instrucao anterior: 10 + 5 = 15
+        sub $t4, $t4, $t0      # 18: 01886022  0x80000000 - 5: OVERFLOW (t4 nao pode mudar)
+        add $t3, $t3, $t0      # 19: 01685820  0x7FFFFFFF + 5: OVERFLOW (t3 nao pode mudar)

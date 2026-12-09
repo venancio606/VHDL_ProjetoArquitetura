@@ -24,20 +24,17 @@ begin
         variable res : std_logic_vector(31 downto 0);
         variable ov  : std_logic;
     begin
-        ov  := '0';
+        ov := '0';
         res := (others => '0');
 
     case ALUControl is
         when "000" => res := SrcA and SrcB;
-
         when "001" => res := SrcA or SrcB;
-
         when "010" => res := std_logic_vector(unsigned(SrcA) + unsigned(SrcB));
         
-        ov  := (SrcA(31) xnor SrcB(31)) and (SrcA(31) xor res(31));
+        ov := (SrcA(31) xnor SrcB(31)) and (SrcA(31) xor res(31));
 
         when "011" => res := SrcA xor SrcB;
-
 
         when "110" => res := std_logic_vector(unsigned(SrcA) - unsigned(SrcB));
         
@@ -47,7 +44,7 @@ begin
         end case;
 
         ALUResult <= res;
-        overflow  <= ov;
+        overflow <= ov;
 
         if 
             res = x"00000000" then zero <= '1';
